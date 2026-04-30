@@ -1,13 +1,8 @@
 package cmd
 
 import (
-	"net/http"
-
-	"github.com/AbdulrahmanMasoud/go-blog/pkg/config"
-	"github.com/AbdulrahmanMasoud/go-blog/pkg/routing"
-	"github.com/gin-gonic/gin"
+	"github.com/AbdulrahmanMasoud/go-blog/pkg/bootstarp"
 	"github.com/spf13/cobra"
-	"github.com/spf13/viper"
 )
 
 func init() {
@@ -24,16 +19,5 @@ var serveCmd = &cobra.Command{
 }
 
 func serve() {
-	config.Set()
-
-	routing.Init()
-	router := routing.GetRouter()
-
-	router.GET("/ping", func(c *gin.Context) {
-		c.JSON(http.StatusOK, gin.H{
-			"message": viper.Get("app.name"),
-		})
-	})
-
-	routing.Serve()
+	bootstarp.Serve()
 }
