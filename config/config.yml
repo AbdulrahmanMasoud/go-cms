@@ -4,3 +4,10 @@ app:
 server:
   port: 8080
   host: localhost
+
+db:
+  host: localhost
+  port: 3306
+  name: go_blog
+  user: root
+  password: password

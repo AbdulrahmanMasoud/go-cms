@@ -3,6 +3,7 @@ package config
 type Config struct {
 	App    App
 	Server Server
+	DB     DB
 }
 
 type Server struct {
@@ -12,4 +13,12 @@ type Server struct {
 
 type App struct {
 	Name string
+}
+
+type DB struct {
+	Host     string
+	Port     string
+	Name     string
+	User     string
+	Password string
 }

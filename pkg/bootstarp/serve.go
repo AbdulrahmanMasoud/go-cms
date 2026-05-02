@@ -2,6 +2,7 @@ package bootstarp
 
 import (
 	"github.com/AbdulrahmanMasoud/go-blog/pkg/config"
+	"github.com/AbdulrahmanMasoud/go-blog/pkg/database"
 	"github.com/AbdulrahmanMasoud/go-blog/pkg/html"
 	"github.com/AbdulrahmanMasoud/go-blog/pkg/routing"
 	"github.com/AbdulrahmanMasoud/go-blog/pkg/static"
@@ -9,6 +10,8 @@ import (
 
 func Serve() {
 	config.Set()
+
+	database.Connect()
 
 	routing.Init()
 
