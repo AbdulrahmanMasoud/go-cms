@@ -3,25 +3,28 @@ package controllers
 import (
 	"net/http"
 
-	ArticleRepository "github.com/AbdulrahmanMasoud/go-blog/internal/modules/artical/repositories"
+	"github.com/AbdulrahmanMasoud/go-blog/internal/modules/artical/services"
 	"github.com/gin-gonic/gin"
 )
 
 type Controller struct {
-	articalRepo ArticleRepository.ArticalRepositoryInterface
+	articalService services.ArticalServiceInterface
 }
 
 func New() *Controller {
 	return &Controller{
-		articalRepo: ArticleRepository.New(),
+		articalService: services.New(),
 	}
 }
 
 func (c *Controller) Index(context *gin.Context) {
-	articals := c.articalRepo.List(10)
+	featuredArticles := c.articalService.GetFeaturedArticles()
+	storiesArticles := c.articalService.GetStoriesArticles()
+
 	context.JSON(http.StatusOK, gin.H{
-		"status":  "success",
-		"message": "Articles fetched successfully",
-		"data":    articals,
+		"status":           "success",
+		"message":          "Articles fetched successfully",
+		"featuredArticles": featuredArticles,
+		"storiesArticles":  storiesArticles,
 	})
 }
