@@ -1,8 +1,8 @@
 package services
 
 import (
-	ArticleModel "github.com/AbdulrahmanMasoud/go-blog/internal/modules/artical/models"
 	ArticleRepository "github.com/AbdulrahmanMasoud/go-blog/internal/modules/artical/repositories"
+	"github.com/AbdulrahmanMasoud/go-blog/internal/modules/artical/responses"
 )
 
 type ArticalService struct {
@@ -15,10 +15,14 @@ func New() *ArticalService {
 	}
 }
 
-func (s *ArticalService) GetFeaturedArticles() []ArticleModel.Artical {
-	return s.articalRepo.List(5)
+func (s *ArticalService) GetFeaturedArticles() responses.Articals {
+	articals := s.articalRepo.List(5)
+
+	return responses.ToArticals(articals)
 }
 
-func (s *ArticalService) GetStoriesArticles() []ArticleModel.Artical {
-	return s.articalRepo.List(5)
+func (s *ArticalService) GetStoriesArticles() responses.Articals {
+	articals := s.articalRepo.List(5)
+
+	return responses.ToArticals(articals)
 }

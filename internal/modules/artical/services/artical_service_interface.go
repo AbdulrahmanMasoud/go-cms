@@ -1,8 +1,8 @@
 package services
 
-import ArticleModel "github.com/AbdulrahmanMasoud/go-blog/internal/modules/artical/models"
+import "github.com/AbdulrahmanMasoud/go-blog/internal/modules/artical/responses"
 
 type ArticalServiceInterface interface {
-	GetFeaturedArticles() []ArticleModel.Artical
-	GetStoriesArticles() []ArticleModel.Artical
+	GetFeaturedArticles() responses.Articals
+	GetStoriesArticles() responses.Articals
 }
