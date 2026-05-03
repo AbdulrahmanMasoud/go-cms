@@ -4,6 +4,7 @@ import (
 	"net/http"
 
 	"github.com/AbdulrahmanMasoud/go-blog/internal/modules/artical/services"
+	"github.com/AbdulrahmanMasoud/go-blog/pkg/html"
 	"github.com/gin-gonic/gin"
 )
 
@@ -18,13 +19,12 @@ func New() *Controller {
 }
 
 func (c *Controller) Index(context *gin.Context) {
-	featuredArticles := c.articalService.GetFeaturedArticles()
-	storiesArticles := c.articalService.GetStoriesArticles()
+	featured := c.articalService.GetFeaturedArticles()
+	stories := c.articalService.GetStoriesArticles()
 
-	context.JSON(http.StatusOK, gin.H{
-		"status":           "success",
-		"message":          "Articles fetched successfully",
-		"featuredArticles": featuredArticles,
-		"storiesArticles":  storiesArticles,
+	html.Render(context, http.StatusOK, "modules/home/html/home", gin.H{
+		"featured": featured,
+		"stories":  stories,
+		"title":    "Home",
 	})
 }
