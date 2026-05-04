@@ -22,3 +22,11 @@ func (articalRepo *ArticalRepository) List(limit int) []ArticleModel.Artical {
 
 	return articals
 }
+
+func (articalRepo *ArticalRepository) FindById(id int) ArticleModel.Artical {
+	var artical ArticleModel.Artical
+
+	articalRepo.DB.Joins("User").First(&artical, id)
+
+	return artical
+}
