@@ -6,6 +6,7 @@ import (
 
 	"github.com/AbdulrahmanMasoud/go-blog/internal/modules/user/requests"
 	UserServices "github.com/AbdulrahmanMasoud/go-blog/internal/modules/user/services"
+	"github.com/AbdulrahmanMasoud/go-blog/pkg/errors"
 	"github.com/AbdulrahmanMasoud/go-blog/pkg/html"
 	"github.com/gin-gonic/gin"
 )
@@ -32,7 +33,13 @@ func (c *Controller) HandleRegister(context *gin.Context) {
 	var request requests.RegisterRequest
 
 	if err := context.ShouldBind(&request); err != nil {
-		log.Printf("error is %s", err.Error())
+
+		errors.Init()
+		errors.SetFormErrors(err)
+
+		context.JSON(http.StatusOK, gin.H{
+			"errors": errors.Get(),
+		})
 
 		context.Redirect(http.StatusFound, "/register")
 		return
